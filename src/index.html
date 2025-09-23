@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melodia: Sua Música, Sua Forma</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        melodiaGreen: '#1DB954',
+                        melodiaGreenDark: '#14833b',
+                        melodiaBg: '#121212',
+                        melodiaCard: '#181818',
+                        melodiaGray: '#B3B3B3',
+                        melodiaGrayLight: '#E0E0E0',
+                    },
+                    fontFamily: {
+                        inconsolata: ['Inconsolata', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inconsolata', monospace;
+            background: linear-gradient(135deg, #121212 0%, #1e1e1e 100%);
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #1DB954 0%, #14833b 100%);
+        }
+
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(24, 24, 24, 0.8);
+        }
+
+        .hover-scale {
+            transition: all 0.3s ease;
+        }
+
+        .hover-scale:hover {
+            transform: scale(1.05);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .navbar-transparent {
+            background: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+
+<body class="bg-melodiaBg text-white">
+
+    <nav class="fixed top-0 w-full z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <img src="/src/img/logo.svg" alt="Melodia Logo" class="h-8">
+                <span class="text-2xl font-bold">Melodia</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="text-melodiaGrayLight hover:text-white transition duration-300">Início</a>
+                <a href="#features" class="text-melodiaGrayLight hover:text-white transition duration-300">Recursos</a>
+                <a href="#testimonials"
+                    class="text-melodiaGrayLight hover:text-white transition duration-300">Depoimentos</a>
+                <a href="#contact" class="text-melodiaGrayLight hover:text-white transition duration-300">Contato</a>
+            </div>
+            <button
+                class="bg-melodiaGreen hover:bg-melodiaGreenDark text-white font-bold py-2 px-5 rounded-full transition duration-300">
+                Ouvir Agora
+            </button>
+        </div>
+    </nav>
+
+    <section id="inicio" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
+        <div class="absolute inset-0 bg-gradient-to-br from-melodiaGreen/20 to-transparent"></div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="fade-in">
+                <h1
+                    class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold mb-4 bg-gradient-to-r from-white to-melodiaGreen bg-clip-text text-transparent">
+                    Melodia
+                </h1>
+                <p class="text-2xl md:text-3xl font-semibold text-melodiaGrayLight mb-4">
+                    Sua Música, Sua Forma
+                </p>
+                <p class="text-lg md:text-xl text-melodiaGrayLight mb-8 max-w-2xl mx-auto">
+                    Descubra novos artistas, crie playlists personalizadas e desfrute da melhor qualidade de som em uma
+                    interface intuitiva e moderna.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+                    <button
+                        class="gradient-bg hover:scale-105 text-white font-bold py-4 px-8 rounded-full transition duration-300 text-lg">
+                        <i class="fas fa-play mr-2"></i> Ouvir Agora
+                    </button>
+                    <button
+                        class="border-2 border-melodiaGreen text-melodiaGreen hover:bg-melodiaGreen hover:text-white font-bold py-4 px-8 rounded-full transition duration-300 text-lg">
+                        <i class="fas fa-download mr-2"></i> Baixar App
+                    </button>
+                </div>
+            </div>
+            <div class="mt-16 relative">
+                <div class="bg-melodiaCard rounded-2xl p-6 max-w-4xl mx-auto shadow-2xl">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <div class="w-4 h-4 bg-red-500 rounded-full"></div>
+                        <div class="w-4 h-4 bg-yellow-500 rounded-full"></div>
+                        <div class="w-4 h-4 bg-melodiaGreen rounded-full"></div>
+                    </div>
+                    <div class="bg-melodiaBg rounded-lg p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-semibold">Tocando Agora</h3>
+                            <i class="fas fa-heart text-melodiaGreen"></i>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div
+                                class="w-16 h-16 bg-gradient-to-br from-melodiaGreen to-melodiaGreenDark rounded-lg flex items-center justify-center">
+                                <i class="fas fa-music text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold text-white">Sua Música Favorita</p>
+                                <p class="text-melodiaGrayLight">Artista Incrível</p>
+                            </div>
+                        </div>
+                        <div class="mt-2 bg-melodiaCard rounded-full h-2">
+                            <div class="bg-melodiaGreen h-2 rounded-full w-1/3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="superior" class="py-20 bg-melodiaBg">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Por que escolher o Melodia?</h2>
+                <p class="text-lg md:text-xl text-melodiaGrayLight max-w-3xl mx-auto">
+                    Oferecemos a melhor experiência musical com recursos únicos pensados especialmente para você
+                </p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div
+                    class="bg-melodiaCard hover-scale rounded-xl p-6 text-center shadow-lg hover:shadow-xl transition duration-300 group">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-melodiaGreen to-melodiaGreenDark rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-headphones text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Qualidade Superior</h3>
+                    <p class="text-melodiaGrayLight group-hover:text-white">Áudio de alta qualidade para uma experiência
+                        sonora incomparável</p>
+                </div>
+                <div
+                    class="bg-melodiaCard hover-scale rounded-xl p-6 text-center shadow-lg hover:shadow-xl transition duration-300 group">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-melodiaGreen to-melodiaGreenDark rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-headphones text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Playlists Personalizadas</h3>
+                    <p class="text-melodiaGrayLight group-hover:text-white">Crie e organize suas músicas favoritas do seu jeito</p>
+                </div>
+                <div
+                    class="bg-melodiaCard hover-scale rounded-xl p-6 text-center shadow-lg hover:shadow-xl transition duration-300 group">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-melodiaGreen to-melodiaGreenDark rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-headphones text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Descoberta Musical</h3>
+                    <p class="text-melodiaGrayLight group-hover:text-white">Encontre novos artistas e músicas baseadas no seu gosto</p>
+                </div>
+                <div
+                    class="bg-melodiaCard hover-scale rounded-xl p-6 text-center shadow-lg hover:shadow-xl transition duration-300 group">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-melodiaGreen to-melodiaGreenDark rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-headphones text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Interface Intuitiva</h3>
+                    <p class="text-melodiaGrayLight group-hover:text-white">Design moderno e fácil de usar em qualquer dispositivo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-gradient-to-br from-melodiaBg to-melodiaCard">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Funcionalidades Principais</h2>
+            </div>
+            <div class="grid lg:grid-cols-3 gap-6">
+                <div class="text-center group">
+                    <div
+                        class="bg-melodiaCard rounded-2xl p-6 mb-4 group-hover:bg-melodiaGreen group-hover:text-white transition duration-300">
+                        <i class="fas fa-heart text-6xl text-melodiaGreen group-hover:text-white mb-2 block"></i>
+                        <h3 class="text-2xl font-semibold mb-2">Músicas Favoritas</h3>
+                        <p class="text-melodiaGrayLight group-hover:text-white">Salve suas músicas favoritas e acesse
+                            rapidamente</p>
+                    </div>
+                </div>
+                <div class="text-center group">
+                    <div
+                        class="bg-melodiaCard rounded-2xl p-6 mb-4 group-hover:bg-melodiaGreen group-hover:text-white transition duration-300">
+                        <i class="fas fa-heart text-6xl text-melodiaGreen group-hover:text-white mb-2 block"></i>
+                        <h3 class="text-2xl font-semibold mb-2">Rádio Personalizada</h3>
+                        <p class="text-melodiaGrayLight group-hover:text-white">Estações de rádio criadas especialmente para
+                            o seu gosto musical</p>
+                    </div>
+                </div>
+                <div class="text-center group">
+                    <div
+                        class="bg-melodiaCard rounded-2xl p-6 mb-4 group-hover:bg-melodiaGreen group-hover:text-white transition duration-300">
+                        <i class="fas fa-heart text-6xl text-melodiaGreen group-hover:text-white mb-2 block"></i>
+                        <h3 class="text-2xl font-semibold mb-2">Modo Offline</h3>
+                        <p class="text-melodiaGrayLight group-hover:text-white">Baixe suas músicas e ouça mesmo sem conexão
+                            com a internet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="comentarios" class="py-24 bg-melodiaBg">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">O que nossos usuários dizem</h2>
+                <p class="text-xl text-melodiaGray">Milhares de pessoas já escolheram o Melodia</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-melodiaCard rounded-xl p-8 shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <img src="src/img/clara.png"
+                            alt="Maria Silva" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold">Maria Silva</h4>
+                            <p class="text-melodiaGray text-sm">Amante da música</p>
+                        </div>
+                    </div>
+                    <p class="text-melodiaGrayLight italic">
+                        "O Melodia mudou completamente minha experiência musical. A qualidade do som é incrível!"
+                    </p>
+                </div>
+                <div class="bg-melodiaCard rounded-xl p-8 shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <img src="src/img/pedro.png"
+                            alt="João Santos" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold">João Santos</h4>
+                            <p class="text-melodiaGray text-sm">DJ Profissional</p>
+                        </div>
+                    </div>
+                    <p class="text-melodiaGrayLight italic">
+                        "As playlists personalizadas são perfeitas! Descobri vários artistas novos que amo."
+                    </p>
+                </div>
+                <div class="bg-melodiaCard rounded-xl p-8 shadow-lg">
+                    <div class="flex items-center mb-6">
+                        <img src="src/img/brenda.png"
+                            alt="Ana Costa" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-semibold">Ana Costa</h4>
+                            <p class="text-melodiaGray text-sm">Estudante</p>
+                        </div>
+                    </div>
+                    <p class="text-melodiaGrayLight italic">
+                        "Interface super intuitiva e funciona perfeitamente no celular. Recomendo muito!"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="contato" class="py-20 bg-gradient-to-br from-melodiaBg to-melodiaCard">
+        <div class="container mx-auto px-6">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Fique por dentro das novidades</h2>
+                <p class="text-xl text-melodiaGray mb-12">
+                    Cadastre seu e-mail e seja o primeiro a saber sobre atualizações e lançamentos
+                </p>
+
+                <form class="bg-melodiaCard rounded-2xl p-8 shadow-xl">
+                    <div class="mb-6">
+                        <input type="text" placeholder="Seu nome"
+                            class="w-full bg-melodiaBg border border-melodiaGray rounded-lg px-4 py-3 text-white placeholder-melodiaGray focus:border-melodiaGreen focus:outline-none transition duration-300">
+                    </div>
+                    <div class="mb-6">
+                        <input type="email" placeholder="Seu melhor e-mail"
+                            class="w-full bg-melodiaBg border border-melodiaGray rounded-lg px-4 py-3 text-white placeholder-melodiaGray focus:border-melodiaGreen focus:outline-none transition duration-300">
+                    </div>
+                    <button type="submit"
+                        class="w-full gradient-bg hover:scale-105 text-white font-bold py-4 px-8 rounded-lg transition duration-300 text-lg">
+                        <i class="fas fa-paper-plane mr-2"></i>
+                        Cadastrar E-mail
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-melodiaBg border-t border-melodiaCard py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="col-span-2">
+                    <div class="flex items-center space-x-2 mb-6"> <i
+                            class="fas fa-music text-melodiaGreen text-2xl"></i> <span
+                            class="text-2xl font-bold">Melodia</span> </div>
+                    <p class="text-melodiaGray mb-6 max-w-md"> A melhor plataforma de música do Brasil. Ouça, descubra e
+                        compartilhe suas músicas favoritas. </p>
+                    <div class="flex space-x-4"> <a href="#"
+                            class="text-melodiaGray hover:text-melodiaGreen transition duration-300"> <i
+                                class="fab fa-facebook text-2xl"></i> </a> <a href="#"
+                            class="text-melodiaGray hover:text-melodiaGreen transition duration-300"> <i
+                                class="fab fa-instagram text-2xl"></i> </a> <a href="#"
+                            class="text-melodiaGray hover:text-melodiaGreen transition duration-300"> <i
+                                class="fab fa-twitter text-2xl"></i> </a> <a href="#"
+                            class="text-melodiaGray hover:text-melodiaGreen transition duration-300"> <i
+                                class="fab fa-youtube text-2xl"></i> </a> </div>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Produto</h3>
+                    <ul class="space-y-2 text-melodiaGray">
+                        <li><a href="#" class="hover:text-white transition duration-300">Recursos</a></li>
+                        <li><a href="#" class="hover:text-white transition duration-300">Preços</a></li>
+                        <li><a href="#" class="hover:text-white transition duration-300">Downloads</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Suporte</h3>
+                    <ul class="space-y-2 text-melodiaGray">
+                        <li><a href="#" class="hover:text-white transition duration-300">Contato</a></li>
+                        <li><a href="#" class="hover:text-white transition duration-300">Privacidade</a></li>
+                        <li><a href="#" class="hover:text-white transition duration-300">Termos</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-melodiaCard mt-12 pt-8 text-center">
+                <p class="text-melodiaGray"> © 2025 Melodia. Todos os direitos reservados. </p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        window.addEventListener('scroll', function () {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-transparent');
+            } else {
+                navbar.classList.remove('navbar-transparent');
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+
+</body>
+
+</html>
